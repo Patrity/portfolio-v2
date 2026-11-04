@@ -1,0 +1,121 @@
+{
+  "title": "Race your favorite model",
+  "subtitle": "Real medians from the benchmark, stock against unlocked, on real output from the run. Pick one. Then pick an INT8 one and watch the difference disappear.",
+  "rows": [
+    {
+      "id": "qwen",
+      "label": "Qwen-Image 2.1",
+      "format": "BF16",
+      "engine": "ComfyUI, Strix-B",
+      "stock": 26.151,
+      "unlocked": 16.599,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/qwen-image-2.1-strix-b.webp",
+      "unit": "image"
+    },
+    {
+      "id": "flux",
+      "label": "FLUX.3 Klein",
+      "format": "BF16",
+      "engine": "ComfyUI, Strix-B",
+      "stock": 10.139,
+      "unlocked": 6.48,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/flux3-klein-strix-b.webp",
+      "unit": "image"
+    },
+    {
+      "id": "krea",
+      "label": "Krea-2 Turbo",
+      "format": "FP8 on disk",
+      "engine": "ComfyUI, Strix-B",
+      "stock": 14.956,
+      "unlocked": 9.962,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/krea2-turbo-strix-b.webp",
+      "unit": "image"
+    },
+    {
+      "id": "zimage",
+      "label": "Z-Image Turbo",
+      "format": "BF16",
+      "engine": "ComfyUI, Strix-B",
+      "stock": 7.695,
+      "unlocked": 5.062,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/z-image-turbo-strix-b.webp",
+      "unit": "image"
+    },
+    {
+      "id": "wai",
+      "label": "WAI-Illustrious",
+      "format": "FP16",
+      "engine": "ComfyUI, PNY",
+      "stock": 8.85,
+      "unlocked": 6.286,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/wai-illustrious-pny.webp",
+      "unit": "image"
+    },
+    {
+      "id": "sdxl",
+      "label": "SDXL base",
+      "format": "FP16",
+      "engine": "ComfyUI, Strix-B",
+      "stock": 8.505,
+      "unlocked": 6.281,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/sdxl-base-strix-b.webp",
+      "unit": "image"
+    },
+    {
+      "id": "wan",
+      "label": "Wan 2.2 video",
+      "format": "FP16",
+      "engine": "ComfyUI, Strix-B",
+      "stock": 107.063,
+      "unlocked": 73.379,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/wan-2.2-5b-strix-b.webp",
+      "unit": "video",
+      "video": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/wan-2.2-5b-strix-b.mp4"
+    },
+    {
+      "id": "qwen8",
+      "label": "Qwen-Image INT8",
+      "format": "INT8",
+      "engine": "ComfyUI, Zotac",
+      "stock": 13.75,
+      "unlocked": 12.665,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/qwen-image-2.1-int8-zotac.webp",
+      "unit": "image"
+    },
+    {
+      "id": "flux8",
+      "label": "FLUX.3 INT8",
+      "format": "INT8",
+      "engine": "ComfyUI, PNY",
+      "stock": 4.67,
+      "unlocked": 4.86,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/flux3-klein-int8-pny.webp",
+      "unit": "image"
+    },
+    {
+      "id": "minimax",
+      "label": "MiniMax H3 video",
+      "format": "INT8",
+      "engine": "ComfyUI, Zotac",
+      "stock": 17.156,
+      "unlocked": 15.911,
+      "media": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/minimax-h3-zotac.webp",
+      "unit": "video",
+      "video": "/images/blog/gpu-unlock-rtx-3090-benchmark/samples/minimax-h3-zotac.mp4"
+    }
+  ],
+  "series": [
+    {
+      "key": "stock",
+      "label": "Stock (s)",
+      "decimals": 2
+    },
+    {
+      "key": "unlocked",
+      "label": "Unlocked (s)",
+      "decimals": 2
+    }
+  ],
+  "footnote": "Same seed in both phases. The stock and unlocked outputs are byte-identical, except Z-Image on Strix-B, which doesn't reproduce even against itself."
+}

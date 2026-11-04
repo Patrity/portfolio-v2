@@ -1,0 +1,50 @@
+{
+  "title": "Same model. Same card. Different math.",
+  "subtitle": "The cleanest test I've got: one model, quantized and not. The gap is the cap.",
+  "kind": "dumbbell",
+  "rows": [
+    {
+      "label": "FLUX.3 Klein",
+      "note": "PNY, sec/image",
+      "a": -3.9,
+      "b": 53.6,
+      "delta": "+58"
+    },
+    {
+      "label": "Qwen-Image 2.1",
+      "note": "Zotac, sec/image",
+      "a": 8.6,
+      "b": 54.0,
+      "delta": "+45"
+    },
+    {
+      "label": "Ornith-1.5-9B prefill",
+      "note": "Zotac on llama.cpp, 8K prompt",
+      "a": 1.8,
+      "b": 34.8,
+      "delta": "+33"
+    }
+  ],
+  "series": [
+    {
+      "key": "a",
+      "label": "Integer or Q4 weights",
+      "color": "muted",
+      "prefix": "",
+      "suffix": "%",
+      "decimals": 1
+    },
+    {
+      "key": "b",
+      "label": "BF16 weights",
+      "color": 1,
+      "suffix": "%",
+      "decimals": 1
+    }
+  ],
+  "options": {
+    "min": -10,
+    "max": 60
+  },
+  "footnote": "Gain from the unlock on each version. The right column is the difference in percentage points."
+}

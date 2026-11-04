@@ -1,0 +1,229 @@
+{
+  "title": "Faster also means cheaper",
+  "subtitle": "GPU energy saved per job against speed gained. Up and to the right is free money. Hover a dot to see which model it is.",
+  "kind": "scatter",
+  "x": "x",
+  "xLabel": "Speed gain (%)",
+  "yLabel": "Energy saved (%)",
+  "height": 460,
+  "min": -30,
+  "max": 50,
+  "rows": [
+    {
+      "label": "Qwen-Image",
+      "show": "Qwen-Image",
+      "x": 57.5,
+      "y": 37.4,
+      "_group": "Image",
+      "_color": 1,
+      "_pos": "right",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "FLUX.3",
+      "show": "FLUX.3",
+      "x": 56.5,
+      "y": 41.1,
+      "_group": "Image",
+      "_color": 1,
+      "_pos": "top",
+      "_size": 13,
+      "_phone": true
+    },
+    {
+      "label": "Z-Image",
+      "show": "",
+      "x": 52.0,
+      "y": 35.0,
+      "_group": "Image",
+      "_color": 1,
+      "_pos": "bottom",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "Krea-2",
+      "show": "Krea-2",
+      "x": 50.1,
+      "y": 35.6,
+      "_group": "Image",
+      "_color": 1,
+      "_pos": "bottom",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "WAI",
+      "show": "",
+      "x": 40.8,
+      "y": 31.7,
+      "_group": "Image",
+      "_color": 1,
+      "_pos": "left",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "SDXL",
+      "show": "SDXL",
+      "x": 35.4,
+      "y": 30.5,
+      "_group": "Image",
+      "_color": 1,
+      "_pos": "left",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "FLUX.3 INT8",
+      "show": "FLUX.3 INT8",
+      "x": -3.9,
+      "y": 1.7,
+      "_group": "Image",
+      "_color": 1,
+      "_pos": "top",
+      "_size": 13,
+      "_phone": true
+    },
+    {
+      "label": "Qwen-Image INT8",
+      "show": "",
+      "x": 8.6,
+      "y": 9.6,
+      "_group": "Image",
+      "_color": 1,
+      "_pos": "right",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "Wan 2.2",
+      "show": "Wan 2.2",
+      "x": 45.9,
+      "y": 32.1,
+      "_group": "Video",
+      "_color": 2,
+      "_pos": "bottom",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "LTX 2.5",
+      "show": "LTX 2.5",
+      "x": 11.3,
+      "y": 10.0,
+      "_group": "Video",
+      "_color": 2,
+      "_pos": "top",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "MiniMax H3",
+      "show": "",
+      "x": 7.8,
+      "y": 9.4,
+      "_group": "Video",
+      "_color": 2,
+      "_pos": "bottom",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "Qwen3 Embedding",
+      "show": "",
+      "x": 41.2,
+      "y": 29.1,
+      "_group": "Embeddings and reranking",
+      "_color": 3,
+      "_pos": "top",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "bge-m3",
+      "show": "bge-m3",
+      "x": 40.0,
+      "y": 3.4,
+      "_group": "Embeddings and reranking",
+      "_color": 3,
+      "_pos": "bottom",
+      "_size": 13,
+      "_phone": true
+    },
+    {
+      "label": "mxbai rerank",
+      "show": "",
+      "x": 43.0,
+      "y": 18.4,
+      "_group": "Embeddings and reranking",
+      "_color": 3,
+      "_pos": "bottom",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "Qwen3 rerank",
+      "show": "Qwen3 rerank",
+      "x": 40.7,
+      "y": 23.0,
+      "_group": "Embeddings and reranking",
+      "_color": 3,
+      "_pos": "bottom",
+      "_size": 13,
+      "_phone": false
+    },
+    {
+      "label": "Whisper",
+      "show": "Whisper",
+      "x": 12.0,
+      "y": -22.5,
+      "_group": "Speech",
+      "_color": 4,
+      "_pos": "right",
+      "_size": 13,
+      "_phone": true
+    },
+    {
+      "label": "Qwen3-ASR",
+      "show": "Qwen3-ASR",
+      "x": 2.4,
+      "y": 2.4,
+      "_group": "Speech",
+      "_color": 4,
+      "_pos": "bottom",
+      "_size": 13,
+      "_phone": false
+    }
+  ],
+  "series": [
+    {
+      "key": "y",
+      "label": "Energy saved",
+      "suffix": "%",
+      "decimals": 1
+    }
+  ],
+  "options": {
+    "xMin": -8,
+    "xMax": 68,
+    "pointLabelKey": "show",
+    "xSuffix": "%"
+  },
+  "stats": [
+    {
+      "value": "30 to 41%",
+      "label": "less energy per image on BF16 and FP16 models"
+    },
+    {
+      "value": "32%",
+      "label": "less energy per Wan 2.2 video"
+    },
+    {
+      "value": "10 W",
+      "label": "or less change in average draw on those jobs"
+    }
+  ],
+  "footnote": "GPU power only, sampled across each job. Whisper is the odd one out: it got 12% faster and used 22.5% more energy, and I can't explain that yet. bge-m3 jobs last about a second, so its energy number is rough."
+}

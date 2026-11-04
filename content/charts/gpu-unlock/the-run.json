@@ -1,0 +1,121 @@
+{
+  "title": "One install, one power cycle, about five hours",
+  "subtitle": "The whole run by minutes elapsed. Gray is stock, green is unlocked, and the gap is the install and power cycle.",
+  "kind": "timeline",
+  "x": "label",
+  "height": 250,
+  "rows": [
+    {
+      "label": "Strix-B",
+      "phase": "stock",
+      "start": 0,
+      "length": 142,
+      "_color": "muted"
+    },
+    {
+      "label": "Strix-B",
+      "phase": "unlocked",
+      "start": 194,
+      "length": 41,
+      "_color": 1
+    },
+    {
+      "label": "Zotac",
+      "phase": "stock",
+      "start": 0,
+      "length": 160,
+      "_color": "muted"
+    },
+    {
+      "label": "Zotac",
+      "phase": "unlocked",
+      "start": 194,
+      "length": 46,
+      "_color": 1
+    },
+    {
+      "label": "PNY",
+      "phase": "stock",
+      "start": 0,
+      "length": 138,
+      "_color": "muted"
+    },
+    {
+      "label": "PNY",
+      "phase": "unlocked",
+      "start": 194,
+      "length": 30,
+      "_color": 1
+    },
+    {
+      "label": "Multi-card",
+      "phase": "stock",
+      "start": 63,
+      "length": 116,
+      "_color": "muted"
+    },
+    {
+      "label": "Multi-card",
+      "phase": "unlocked",
+      "start": 250,
+      "length": 21,
+      "_color": 1
+    },
+    {
+      "label": "Solo reruns",
+      "phase": "stock",
+      "start": 88,
+      "length": 75,
+      "_color": "muted"
+    },
+    {
+      "label": "Solo reruns",
+      "phase": "unlocked",
+      "start": 274,
+      "length": 13,
+      "_color": 1
+    },
+    {
+      "label": "PRO 6000 control",
+      "phase": "stock",
+      "start": 99,
+      "length": 66,
+      "_color": "muted"
+    },
+    {
+      "label": "PRO 6000 control",
+      "phase": "unlocked",
+      "start": 287,
+      "length": 17,
+      "_color": 1
+    }
+  ],
+  "series": [
+    {
+      "key": "start",
+      "label": "Started (min)"
+    },
+    {
+      "key": "length",
+      "label": "Lasted (min)"
+    }
+  ],
+  "options": {
+    "typeKey": "label",
+    "startKey": "start",
+    "lengthKey": "length",
+    "rowLabelWidth": 120,
+    "xSuffix": " min",
+    "legend": [
+      {
+        "name": "Stock",
+        "color": "muted"
+      },
+      {
+        "name": "Unlocked",
+        "color": 1
+      }
+    ]
+  },
+  "footnote": "Each bar runs from a group's first result to its last. Stock ran longer because I reran part of it after moving a 2-card test onto different cards."
+}

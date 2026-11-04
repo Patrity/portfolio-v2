@@ -1,0 +1,92 @@
+{
+  "title": "The more power you feed it, the more it pays",
+  "subtitle": "BF16 gain from the unlock at each power limit, on all three cards, with the FP32 control along the bottom.",
+  "kind": "line",
+  "x": "watts",
+  "xLabel": "Power limit",
+  "yLabel": "Gain",
+  "height": 360,
+  "min": -5,
+  "max": 70,
+  "rows": [
+    {
+      "watts": 200,
+      "strix": 21.0,
+      "zotac": 26.8,
+      "pny": 22.4,
+      "ctl": -1.8
+    },
+    {
+      "watts": 250,
+      "strix": 24.6,
+      "zotac": 34.1,
+      "pny": 22.1,
+      "ctl": 0.6
+    },
+    {
+      "watts": 300,
+      "strix": 47.6,
+      "zotac": 55.7,
+      "pny": 40.9,
+      "ctl": 1.7
+    },
+    {
+      "watts": 350,
+      "strix": 61.1,
+      "zotac": 60.5,
+      "pny": 59.6,
+      "ctl": 0.9
+    }
+  ],
+  "series": [
+    {
+      "key": "strix",
+      "label": "Strix-B",
+      "color": 1,
+      "suffix": "%",
+      "decimals": 1
+    },
+    {
+      "key": "zotac",
+      "label": "Zotac",
+      "color": 2,
+      "suffix": "%",
+      "decimals": 1
+    },
+    {
+      "key": "pny",
+      "label": "PNY",
+      "color": 3,
+      "suffix": "%",
+      "decimals": 1
+    },
+    {
+      "key": "ctl",
+      "label": "FP32 control",
+      "color": "muted",
+      "suffix": "%",
+      "decimals": 1
+    }
+  ],
+  "options": {
+    "xSuffix": " W",
+    "endLabels": false,
+    "points": [
+      {
+        "x": 350,
+        "y": 61.1,
+        "text": "~60%",
+        "sub": "at 350 W",
+        "align": "left"
+      },
+      {
+        "x": 200,
+        "y": 27,
+        "text": "21 to 27%",
+        "sub": "at 200 W",
+        "align": "right"
+      }
+    ]
+  },
+  "footnote": "One run per point, so read the shape. The FP32 control moved up to about 3% across this sweep, which is the noise floor. Going to 390 W on Strix-B added another 4 to 7% on compute work and under 1% on decode."
+}
