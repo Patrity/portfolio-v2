@@ -2,7 +2,8 @@ import { readFile, writeFile, mkdir, rename, access } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { postToNarrationText } from './narrate/clean'
-import { synthesize, chunkText, type TtsOptions } from './narrate/tts'
+import { synthesize, chunkText, paragraphTimings, type TtsOptions } from './narrate/tts'
+import { narrationParagraphs } from './narrate/timings'
 
 interface Args {
   post: string
@@ -28,7 +29,7 @@ const USAGE = `Usage: pnpm narrate <content/blog/post.md> [options]
   --ref-audio <path>    default assets/voice/tony.wav
   --ref-text <path>     default assets/voice/tony.txt
   --format <wav|mp3>    default mp3
-  --server <url>        default http://192.168.2.25:8880
+  --server <url>        default http://192.168.2.25:8885
   --max-retries <int>   re-renders per chunk when read-back looks wrong, default 3
   --no-verify           skip the STT read-back (faster, but babble ships silently)
   --out <path>          default public/audio/blog/<slug>.<format>`
@@ -58,15 +59,15 @@ export function parseArgs(argv: string[]): Args {
     out: flag('--out'),
     refTextPath: flag('--ref-text') ?? 'assets/voice/tony.txt',
     opts: {
-      server: flag('--server') ?? 'http://192.168.2.25:8880',
+      server: flag('--server') ?? 'http://192.168.2.25:8885',
       refAudio: flag('--ref-audio') ?? 'assets/voice/tony.wav',
       instruction: flag('--instruction') ?? DEFAULT_INSTRUCTION,
       cfgScale: Number(flag('--cfg-scale') ?? 4),
       temperature: Number(flag('--temperature') ?? 0.7),
       seed: Number(flag('--seed') ?? 12345),
       maxWords: Number(flag('--max-words') ?? 60),
-      sttUrl: has('--no-verify') ? undefined : (flag('--stt') ?? 'http://192.168.2.25:8881/v1/audio/transcriptions'),
-      sttModel: flag('--stt-model') ?? 'deepdml/faster-whisper-large-v3-turbo-ct2',
+      sttUrl: has('--no-verify') ? undefined : (flag('--stt') ?? 'http://192.168.2.25:8885/v1/audio/transcriptions'),
+      sttModel: flag('--stt-model') ?? 'parakeet-asr',
       maxRetries: Number(flag('--max-retries') ?? 3),
       format,
     },
@@ -114,13 +115,16 @@ async function main(): Promise<void> {
   const chunks = chunkText(text, a.opts.maxWords)
   console.log(`${text.split(/\s+/).length} words -> ${chunks.length} chunks (~2x realtime, so be patient)`)
 
-  const buf = await synthesize(text, { ...a.opts, refText })
+  const { audio: buf, chunks: rendered, durations } = await synthesize(text, { ...a.opts, refText })
   const out = a.out ?? join('public/audio/blog', `${slug}.${a.opts.format}`)
   await mkdir(dirname(out), { recursive: true })
   const tmp = `${out}.tmp`
   await writeFile(tmp, buf)
   await rename(tmp, out)
   console.log(`wrote ${out} (${buf.length} bytes)`)
+  const sidecar = out.replace(/\.[^.]+$/, '.timing.json')
+  await writeFile(sidecar, JSON.stringify(paragraphTimings(narrationParagraphs(text), rendered, durations)))
+  console.log(`wrote ${sidecar}`)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

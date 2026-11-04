@@ -23,6 +23,7 @@ const nodes = shallowRef<HTMLElement[]>([])
 const mapping = ref<number[]>([])
 const following = ref(false)
 const current = ref(-1)
+let painted: HTMLElement | null = null
 
 const duration = ref(0)
 const elapsed = ref(0)
@@ -120,9 +121,11 @@ function paint(idx: number) {
   // previous paragraph instead, and only clear when playback truly leaves the timeline.
   const next = idx >= 0 ? mapping.value[idx] : -1
   if (idx >= 0 && next < 0) { current.value = idx; return }
-  const prev = current.value >= 0 ? mapping.value[current.value] : -1
-  if (prev >= 0) nodes.value[prev]?.classList.remove('narration-active')
-  if (next >= 0) nodes.value[next]?.classList.add('narration-active')
+  // Remember the node itself: an unmatched paragraph moves `current` while the highlight
+  // holds, so looking it up from `current` here would leave the old node lit for good.
+  painted?.classList.remove('narration-active')
+  painted = next >= 0 ? nodes.value[next] ?? null : null
+  painted?.classList.add('narration-active')
   current.value = idx
 }
 

@@ -80,8 +80,9 @@ export function wordsToParagraphs(paragraphs: string[], words: StampedWord[]): T
   }))
 }
 
+/** One entry per line: each list item is its own <li> on the page, so it gets its own timing. */
 export function narrationParagraphs(text: string): string[] {
-  return text.split(/\n{2,}/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  return text.split(/\n+/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean)
 }
 
 export async function transcribeWords(mp3: string, sttUrl: string, model: string): Promise<StampedWord[]> {

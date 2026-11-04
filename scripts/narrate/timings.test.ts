@@ -6,9 +6,9 @@ const stream = (text: string, from = 0) =>
   text.split(/\s+/).map((word, i) => ({ word, start: from + i * 0.5, end: from + i * 0.5 + 0.5 }))
 
 describe('narrationParagraphs', () => {
-  it('splits on blank lines and collapses whitespace', () => {
-    expect(narrationParagraphs('One   two.\nsame para.\n\nTwo.\n\n\n\nThree.\n')).toEqual([
-      'One two. same para.', 'Two.', 'Three.',
+  it('gives each line its own entry and collapses whitespace', () => {
+    expect(narrationParagraphs('One   two.\nlist item.\n\nTwo.\n\n\n\nThree.\n')).toEqual([
+      'One two.', 'list item.', 'Two.', 'Three.',
     ])
   })
 })

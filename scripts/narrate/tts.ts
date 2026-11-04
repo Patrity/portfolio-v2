@@ -1,19 +1,12 @@
-// Breeze TTS 2 adapter. Replaced the Chatterbox adapter on 2026-09-15 when
-// Chatterbox and Kokoro were decommissioned in favour of a single model.
+// Breeze TTS 2 adapter, through audio.cpp on the rig. The standalone Python Breeze server
+// (:8880, multipart) was retired on 2026-10-20. See homelab/audio-cpp-reference.md.
 //
-// Six things changed:
-//  1. endpoint + port
-//  2. JSON body -> multipart/form-data
-//  3. server-side voice library -> the reference clip + its transcript are uploaded EVERY call
-//  4. exaggeration/cfg_weight -> cfg_scale + a natural-language `instruction`
-//  5. `split_text: true` is gone: Breeze has a hard prompt cap, so WE chunk
-//  6. mp3 response -> raw headerless PCM that we concat, wrap, and optionally encode
+// Requires in-repo (the clip rides along on every call):
+//   assets/voice/tony.wav   - the reference clip
+//   assets/voice/tony.txt   - its EXACT transcript
 //
-// Requires in-repo (Breeze has no stored voices):
-//   assets/voice/tony.wav   — the reference clip
-//   assets/voice/tony.txt   — its EXACT transcript
-//
-// Breeze is LAN-only (192.168.2.25) and serves ONE request at a time.
+// audio.cpp is LAN-only (192.168.2.25). It serves one request per model and queues the rest,
+// answering 503 if the queue wait runs out.
 
 import { readFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
@@ -26,7 +19,7 @@ export interface TtsOptions {
   sttModel: string
   /** Re-renders allowed per chunk when the read-back looks wrong. */
   maxRetries: number
-  server: string          // http://192.168.2.25:8880
+  server: string          // http://192.168.2.25:8885
   refAudio: string        // assets/voice/tony.wav
   refText: string         // assets/voice/tony.txt contents
   instruction: string     // narration direction, e.g. "Warm, measured documentary narration."
@@ -64,7 +57,9 @@ export function chunkText(text: string, maxWords: number): string[] {
     // too long: fall back to sentences, accumulating up to the budget
     let buf: string[] = []
     let n = 0
-    for (const sent of para.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) ?? [para]) {
+    // Split on whitespace after a terminator. Matching sentences instead silently dropped any
+    // text before a decimal (24.85) or a period inside brackets, since neither fit the pattern.
+    for (const sent of para.split(/(?<=[.!?]["')\]]*)\s+/)) {
       const w = sent.trim().split(/\s+/).length
       if (n + w > maxWords && buf.length) { out.push(buf.join(' ').trim()); buf = []; n = 0 }
       buf.push(sent.trim()); n += w
@@ -74,27 +69,40 @@ export function chunkText(text: string, maxWords: number): string[] {
   return out
 }
 
-async function synthesizeChunk(text: string, o: TtsOptions, refBytes: Buffer): Promise<Buffer> {
-  const form = new FormData()
-  form.set('text', text)
-  form.set('instruction', o.instruction)
-  form.set('cfg_scale', String(o.cfgScale))
-  form.set('temperature', String(o.temperature))
-  form.set('seed', String(o.seed))
-  form.set('ref_text', o.refText)
-  form.set('ref_audio', new Blob([refBytes], { type: 'audio/wav' }), 'reference.wav')
+/** Pull the sample data out of a WAV, walking chunks since audio.cpp may add its own. */
+export function wavToPcm(wav: Buffer): Buffer {
+  if (wav.toString('latin1', 0, 4) !== 'RIFF') throw new Error('TTS did not return a WAV')
+  const rate = wav.readUInt32LE(24)
+  if (rate !== SR) throw new Error(`expected ${SR} Hz audio, got ${rate}`)
+  for (let i = 12; i + 8 <= wav.length; i += 8 + wav.readUInt32LE(i + 4) + (wav.readUInt32LE(i + 4) % 2)) {
+    if (wav.toString('latin1', i, i + 4) === 'data') return wav.subarray(i + 8, i + 8 + wav.readUInt32LE(i + 4))
+  }
+  throw new Error('WAV has no data chunk')
+}
 
-  // Breeze serves ONE request at a time; 409 while busy.
+async function synthesizeChunk(text: string, o: TtsOptions, refBytes: Buffer): Promise<Buffer> {
+  const body = JSON.stringify({
+    model: 'breeze-tts',
+    input: text,
+    instructions: o.instruction,   // plural: audio.cpp silently ignores `instruction`
+    voice_ref: { type: 'base64', data: refBytes.toString('base64') },
+    reference_text: o.refText,
+    response_format: 'wav',
+    options: { guidance_scale: String(o.cfgScale), temperature: String(o.temperature), seed: String(o.seed) },
+  })
+
   for (let attempt = 0; attempt < 6; attempt++) {
-    const res = await fetch(`${o.server}/v1/audio/speech`, { method: 'POST', body: form })
-    if (res.status === 409) { await new Promise(r => setTimeout(r, 1500 * (attempt + 1))); continue }
+    const res = await fetch(`${o.server}/v1/audio/speech`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
+    })
+    if (res.status === 503) { await new Promise(r => setTimeout(r, 1500 * (attempt + 1))); continue }
     if (!res.ok) {
       const detail = await res.text().catch(() => '')
-      throw new Error(`Breeze failed: HTTP ${res.status}${detail ? ` ${detail.slice(0, 300)}` : ''}`)
+      throw new Error(`TTS failed: HTTP ${res.status}${detail ? ` ${detail.slice(0, 300)}` : ''}`)
     }
-    return Buffer.from(await res.arrayBuffer())   // raw PCM, no header
+    return wavToPcm(Buffer.from(await res.arrayBuffer()))
   }
-  throw new Error('Breeze stayed busy after retries')
+  throw new Error('TTS stayed busy after retries')
 }
 
 function pcmToWav(pcm: Buffer, sampleRate = SR): Buffer {
@@ -188,11 +196,46 @@ async function chunkLooksWrong(pcm: Buffer, expected: string, o: TtsOptions): Pr
   return null
 }
 
-export async function synthesize(text: string, o: TtsOptions): Promise<Buffer> {
+export const CHUNK_GAP_SECONDS = 0.35
+
+const countChars = (t: string) => t.replace(/\s/g, '').length
+
+/**
+ * Time each paragraph from the render itself: every chunk's real duration is known, and
+ * inside a chunk speech is spread by character count. Error resets at each chunk, so it
+ * cannot accumulate. Parakeet, the rig's STT, doesn't return word timestamps.
+ */
+export function paragraphTimings(paragraphs: string[], chunks: string[], durations: number[]) {
+  const spans: { from: number, chars: number, start: number, seconds: number }[] = []
+  let from = 0
+  let start = 0
+  chunks.forEach((c, i) => {
+    spans.push({ from, chars: countChars(c), start, seconds: durations[i] })
+    from += countChars(c)
+    start += durations[i] + CHUNK_GAP_SECONDS
+  })
+  const total = start - CHUNK_GAP_SECONDS
+  const timeAt = (offset: number) => {
+    const s = spans.findLast(x => offset >= x.from) ?? spans[0]
+    return s.start + (Math.min(offset - s.from, s.chars) / Math.max(s.chars, 1)) * s.seconds
+  }
+  let offset = 0
+  const starts = paragraphs.map((p) => {
+    const at = timeAt(offset)
+    offset += countChars(p)
+    return at
+  })
+  return paragraphs.map((text, i) => ({ start: starts[i], end: starts[i + 1] ?? total, text }))
+}
+
+export interface Rendered { audio: Buffer, chunks: string[], durations: number[] }
+
+export async function synthesize(text: string, o: TtsOptions): Promise<Rendered> {
   const refBytes = await readFile(o.refAudio)
   const chunks = chunkText(text, o.maxWords)
-  const gap = Buffer.alloc(Math.round(SR * 0.35) * 2)   // 350ms between chunks, mono s16
+  const gap = Buffer.alloc(Math.round(SR * CHUNK_GAP_SECONDS) * 2)   // between chunks, mono s16
   const parts: Buffer[] = []
+  const durations: number[] = []
   let retries = 0
 
   for (let i = 0; i < chunks.length; i++) {
@@ -210,10 +253,11 @@ export async function synthesize(text: string, o: TtsOptions): Promise<Buffer> {
     }
     process.stderr.write('\n')
     parts.push(pcm!)
+    durations.push(pcm!.length / 2 / SR)
     if (i < chunks.length - 1) parts.push(gap)
   }
   if (retries) process.stderr.write(`  re-rendered ${retries} bad chunk(s)\n`)
 
   const wav = pcmToWav(Buffer.concat(parts))
-  return o.format === 'mp3' ? wavToMp3(wav) : wav
+  return { audio: o.format === 'mp3' ? await wavToMp3(wav) : wav, chunks, durations }
 }

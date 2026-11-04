@@ -63,7 +63,7 @@ describe('parseArgs — positional detection', () => {
 
   it('defaults to the Breeze server and the in-repo voice reference', () => {
     const a = parseArgs(['post.md'])
-    expect(a.opts.server).toBe('http://192.168.2.25:8880')
+    expect(a.opts.server).toBe('http://192.168.2.25:8885')
     expect(a.opts.refAudio).toBe('assets/voice/tony.wav')
     expect(a.refTextPath).toBe('assets/voice/tony.txt')
     expect(a.opts.cfgScale).toBe(4)      // also what lifts the prompt cap 256 -> 512

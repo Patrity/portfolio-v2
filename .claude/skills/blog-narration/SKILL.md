@@ -14,6 +14,11 @@ description: >-
 Turns a post into narrated audio in Tony's voice. The mechanical transform lives in
 `pnpm narrate` (tested); this skill carries the judgment and the gotchas.
 
+**Server:** audio.cpp at `http://192.168.2.25:8885`, which runs the Breeze TTS 2 weights. The Python
+server on `:8880` and Speaches STT on `:8881` are gone, so older references to those ports below are
+history. `pnpm narrate` now writes `<slug>.timing.json` from the real chunk durations. `pnpm
+narrate:timings` still points at `:8881`, and Parakeet returns no word timestamps, so don't use it.
+
 ## Run it
 
 ```bash
@@ -54,13 +59,14 @@ cap from 256 to 512 tokens — dropping it to 1 will break long chunks.
 1. **Duration sanity** — roughly 150 wpm. A 1,300-word post should land near 8–9 minutes.
    Wildly short means chunks failed; wildly long means the instruction asked for slow delivery.
 2. **Spot-check a chunk** by ear, especially the first and last.
-3. **Optional STT check** — transcribe a segment against `whisper-large-v3-turbo` on
-   `http://192.168.2.25:8881/v1/audio/transcriptions` and diff against the `.narration.txt`.
-   Treat it as a garbage filter only; STT mangles model names and acronyms on its own.
+3. **Paragraph STT check** — cut the mp3 at each `.timing.json` span, transcribe with `parakeet-asr`
+   on `:8885/v1/audio/transcriptions` (WAV only), and compare against the `.narration.txt`. Short clips
+   can come back blank, and it writes numbers and model names its own way, so widen the window before
+   believing a gap. Don't transcribe 60-second windows and read them as proof of a drop.
 
 ## Gotchas
 
-- **Breeze is LAN-only** (`192.168.2.25:8880`). It will not work from CI or off-network.
+- **Breeze is LAN-only** (`192.168.2.25:8885`). It will not work from CI or off-network.
   The CLI health-checks first and fails fast rather than dying mid-post.
 - **~44s warmup** after a service restart; `/health` returns 503 until ready.
 - **One request at a time.** The server returns HTTP 409 when busy; the adapter retries
