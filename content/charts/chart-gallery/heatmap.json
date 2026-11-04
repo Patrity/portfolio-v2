@@ -1,0 +1,53 @@
+{
+  "title": "Heatmap with rolling pin legend",
+  "kind": "heatmap",
+  "height": 180,
+  "rows": [
+    {
+      "value": 1
+    },
+    {
+      "value": 3
+    },
+    {
+      "value": 5
+    },
+    {
+      "value": 2
+    },
+    {
+      "value": 6
+    },
+    {
+      "value": 8
+    },
+    {
+      "value": 4
+    },
+    {
+      "value": 9
+    },
+    {
+      "value": 7
+    },
+    {
+      "value": 3
+    },
+    {
+      "value": 5
+    },
+    {
+      "value": 2
+    }
+  ],
+  "series": [
+    {
+      "key": "value",
+      "label": "Value"
+    }
+  ],
+  "options": {
+    "numRows": 3,
+    "numColumns": 4
+  }
+}

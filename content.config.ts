@@ -3,6 +3,31 @@ import { asSitemapCollection } from '@nuxtjs/sitemap/content'
 
 export default defineContentConfig({
   collections: {
+    // One file per chart, rendered in posts by ::data-chart. Rows stay JSON because their
+    // columns differ per chart. See app/utils/chartSpec.ts for the shape.
+    charts: defineCollection({
+      type: 'data',
+      source: 'charts/**/*.json',
+      schema: z.object({
+        title: z.string(),
+        subtitle: z.string().optional(),
+        footnote: z.string().optional(),
+        kind: z.string().optional(),
+        x: z.string().optional(),
+        xLabel: z.string().optional(),
+        yLabel: z.string().optional(),
+        height: z.number().optional(),
+        max: z.number().optional(),
+        min: z.number().optional(),
+        orientation: z.string().optional(),
+        rows: z.array(z.any()).optional(),
+        series: z.array(z.any()).optional(),
+        reference: z.array(z.any()).optional(),
+        panels: z.array(z.any()).optional(),
+        stats: z.array(z.any()).optional(),
+        options: z.record(z.string(), z.any()).optional(),
+      }),
+    }),
     blog: defineCollection(
       asSitemapCollection({
         type: 'page',

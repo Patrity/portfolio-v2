@@ -19,6 +19,8 @@
     "@nuxt/ui": "4.6.0",
     "@nuxtjs/seo": "3.0.3",
     "@nuxtjs/turnstile": "^1.0.0",
+    "@unovis/ts": "1.7.1",
+    "@unovis/vue": "1.7.1",
     "nuxt": "^4.4.2",
     "nuxt-umami": "3.2.0",
     "remark-gfm": "^4.0.1",
@@ -39,5 +41,10 @@
     "typescript": "^5.8.3",
     "unified": "^11.0.5",
     "vitest": "^4.1.9"
+  },
+  "pnpm": {
+    "overrides": {
+      "maplibre-gl": "6.7.0"
+    }
   }
 }

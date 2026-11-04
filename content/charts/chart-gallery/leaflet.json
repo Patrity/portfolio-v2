@@ -1,0 +1,25 @@
+{
+  "title": "Leaflet map",
+  "kind": "leaflet",
+  "height": 360,
+  "options": {
+    "points": [
+      {
+        "latitude": 28.5,
+        "longitude": -81.4,
+        "label": "Orlando"
+      },
+      {
+        "latitude": 47.6,
+        "longitude": -122.3,
+        "label": "Seattle"
+      },
+      {
+        "latitude": 40.7,
+        "longitude": -74.0,
+        "label": "New York"
+      }
+    ],
+    "style": "https://demotiles.maplibre.org/style.json"
+  }
+}

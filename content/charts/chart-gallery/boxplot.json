@@ -1,0 +1,38 @@
+{
+  "title": "Boxplot",
+  "kind": "boxplot",
+  "x": "i",
+  "rows": [
+    {
+      "i": 0,
+      "min": 10,
+      "q1": 20,
+      "median": 30,
+      "q3": 40,
+      "max": 55
+    },
+    {
+      "i": 1,
+      "min": 15,
+      "q1": 25,
+      "median": 35,
+      "q3": 45,
+      "max": 50
+    },
+    {
+      "i": 2,
+      "min": 5,
+      "q1": 15,
+      "median": 28,
+      "q3": 38,
+      "max": 60
+    }
+  ],
+  "series": [
+    {
+      "key": "median",
+      "label": "Median"
+    }
+  ],
+  "max": 70
+}

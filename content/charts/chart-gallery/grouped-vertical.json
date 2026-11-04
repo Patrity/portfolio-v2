@@ -1,0 +1,34 @@
+{
+  "title": "Grouped bars, vertical",
+  "kind": "groupedBar",
+  "orientation": "vertical",
+  "rows": [
+    {
+      "label": "Q1",
+      "a": 4,
+      "b": 6
+    },
+    {
+      "label": "Q2",
+      "a": 7,
+      "b": 3
+    },
+    {
+      "label": "Q3",
+      "a": 5,
+      "b": 8
+    }
+  ],
+  "series": [
+    {
+      "key": "a",
+      "label": "Series A",
+      "color": 1
+    },
+    {
+      "key": "b",
+      "label": "Series B",
+      "color": 2
+    }
+  ]
+}

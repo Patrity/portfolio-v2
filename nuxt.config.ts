@@ -1,4 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readdirSync } from 'node:fs'
+
+// The crawler skips non-HTML links, so chart downloads have to be listed explicitly.
+const chartDownloads = (readdirSync('content/charts', { recursive: true }) as string[])
+  .filter(file => file.endsWith('.json') && !file.startsWith('chart-gallery'))
+  .map(file => file.replace(/\.json$/, ''))
+  .flatMap(name => [`/data/blog/${name}.csv`, `/data/blog/${name}.json`])
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   modules: ['@nuxt/ui', '@nuxt/fonts', '@nuxtjs/seo', '@nuxt/content', '@nuxt/image', 'nuxt-umami', '@nuxtjs/turnstile'],
@@ -50,6 +58,7 @@ export default defineNuxtConfig({
         '/projects',
         '/sitemap.xml',
         '/rss.xml',
+        ...chartDownloads,
       ]
 
     }
@@ -106,6 +115,11 @@ export default defineNuxtConfig({
     ],
   },
   
+  sitemap: {
+    // Draft-only test page for the chart component. Drafts otherwise still land in the sitemap.
+    exclude: ['/blog/chart-gallery'],
+  },
+
   robots: {
     enabled: true,
     blockNonSeoBots: true,

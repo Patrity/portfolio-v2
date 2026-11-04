@@ -1,0 +1,73 @@
+{
+  "title": "Line with crosshair, plotline, plotband, annotation",
+  "kind": "line",
+  "x": "month",
+  "xLabel": "Month",
+  "yLabel": "Value",
+  "rows": [
+    {
+      "month": 1,
+      "a": 12,
+      "b": 5
+    },
+    {
+      "month": 2,
+      "a": 18,
+      "b": 9
+    },
+    {
+      "month": 3,
+      "a": 14,
+      "b": 12
+    },
+    {
+      "month": 4,
+      "a": 22,
+      "b": 15
+    },
+    {
+      "month": 5,
+      "a": 30,
+      "b": 16
+    },
+    {
+      "month": 6,
+      "a": 26,
+      "b": 21
+    }
+  ],
+  "series": [
+    {
+      "key": "a",
+      "label": "Series A",
+      "color": 1
+    },
+    {
+      "key": "b",
+      "label": "Series B",
+      "color": 2
+    }
+  ],
+  "reference": [
+    {
+      "value": 25,
+      "label": "Target"
+    }
+  ],
+  "options": {
+    "bands": [
+      {
+        "from": 5,
+        "to": 10,
+        "label": "Low band"
+      }
+    ],
+    "annotations": [
+      {
+        "x": 62,
+        "y": 18,
+        "text": "Annotation layer"
+      }
+    ]
+  }
+}

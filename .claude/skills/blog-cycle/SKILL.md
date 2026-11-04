@@ -73,8 +73,8 @@ the app, and before Publish because the mp3 is a committed repo asset.
 
 - **LinkedIn carousels underperform badly for Tony.** Text post + stats card
   image, blog link in the FIRST COMMENT. Confirmed by real reach data.
-- **dev.to's image proxy mangles SVG.** Cross-posts reference PNG chart copies
-  (`rsvg-convert -w 1600`) committed to `public/images/blog/<slug>/`.
+- **dev.to's image proxy mangles SVG and can't run charts.** Cross-posts reference PNG
+  copies from `scripts/export-charts.mjs`, committed to `public/images/blog/<slug>/`.
 - **X throttles links in the tweet body.** Link goes in an immediate self-reply.
   URLs count as 23 chars — verify ≤280 with a script, not by eye.
 - **Gemini hero images carry a sparkle watermark.** Crop it out (left-anchored
@@ -86,8 +86,7 @@ the app, and before Publish because the mp3 is a committed repo asset.
 - **Push can fail with "could not read Username" (keychain locked).** Use
   `git -c credential.helper='!gh auth git-credential' push origin main`.
 - **Stage only the post's files.** The working tree usually has unrelated WIP.
-- **Charts in posts are static `<img>`s** — no tooltips exist, so every value
-  must be direct-labeled, and each SVG carries its own dark card background so
-  it renders on both site themes.
+- **Charts in posts are `::data-chart` components** driven by JSON in `content/charts/`,
+  not static images. See `references/charts.md`. Keep direct labels on every value anyway.
 - **Draft posts are viewable at their direct URL in dev** — only the `/blog`
   listing filters drafts. Review before flipping `draft: false`.

@@ -1,0 +1,50 @@
+{
+  "title": "Network graph",
+  "kind": "graph",
+  "options": {
+    "nodes": [
+      {
+        "id": "a",
+        "label": "Gateway",
+        "_color": 1
+      },
+      {
+        "id": "b",
+        "label": "Coder",
+        "_color": 2
+      },
+      {
+        "id": "c",
+        "label": "Assistant",
+        "_color": 3
+      },
+      {
+        "id": "d",
+        "label": "Cards",
+        "_color": 4
+      }
+    ],
+    "links": [
+      {
+        "source": "a",
+        "target": "b",
+        "value": 30
+      },
+      {
+        "source": "a",
+        "target": "c",
+        "value": 70
+      },
+      {
+        "source": "b",
+        "target": "d",
+        "value": 30
+      },
+      {
+        "source": "c",
+        "target": "d",
+        "value": 70
+      }
+    ]
+  }
+}

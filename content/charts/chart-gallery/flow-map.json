@@ -1,0 +1,33 @@
+{
+  "title": "Leaflet flow map",
+  "kind": "flowMap",
+  "height": 360,
+  "options": {
+    "style": "https://demotiles.maplibre.org/style.json",
+    "points": [
+      {
+        "latitude": 28.5,
+        "longitude": -81.4,
+        "label": "Orlando"
+      },
+      {
+        "latitude": 47.6,
+        "longitude": -122.3,
+        "label": "Seattle"
+      },
+      {
+        "latitude": 40.7,
+        "longitude": -74.0,
+        "label": "New York"
+      }
+    ],
+    "flows": [
+      {
+        "sourceLatitude": 28.5,
+        "sourceLongitude": -81.4,
+        "targetLatitude": 47.6,
+        "targetLongitude": -122.3
+      }
+    ]
+  }
+}

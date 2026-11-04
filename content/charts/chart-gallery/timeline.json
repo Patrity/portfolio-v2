@@ -1,0 +1,31 @@
+{
+  "title": "Timeline",
+  "kind": "timeline",
+  "rows": [
+    {
+      "type": "Piping",
+      "start": 0,
+      "length": 1,
+      "_color": 1
+    },
+    {
+      "type": "Concrete",
+      "start": 1,
+      "length": 1,
+      "_color": 2
+    },
+    {
+      "type": "Steel",
+      "start": 1.5,
+      "length": 1,
+      "_color": 3
+    },
+    {
+      "type": "Electrical",
+      "start": 2,
+      "length": 2,
+      "_color": 4
+    }
+  ],
+  "height": 180
+}

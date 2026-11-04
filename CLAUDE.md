@@ -22,11 +22,12 @@ No test suite or linter is configured.
 **Key directories:**
 - `app/pages/` — File-based routing (index, about, contact, blog/[...slug], projects/[...slug])
 - `app/layouts/default.vue` — Single layout with UHeader/UFooter from Nuxt UI Pro
-- `app/components/` — Custom components (Contentvid video player, GlobalIcon logo, HiveBackground reactive honeycomb canvas, RigStatus live homelab strip, BlogAuthorCard)
+- `app/components/` — Custom components (Contentvid video player, GlobalIcon logo, HiveBackground reactive honeycomb canvas, RigStatus live homelab strip, BlogAuthorCard, DataChart and RenderRace for charts in posts)
 - `content/blog/` and `content/projects/` — Markdown content with Zod-validated frontmatter (schemas in `content.config.ts`)
 - `public/images/` — Static images and videos served directly from Vercel's edge CDN
 - `server/api/` — Nitro API routes (contact form → Discord webhook, Umami view counts)
 - `server/routes/rss.xml.ts` — RSS 2.0 feed for the blog collection (prerendered)
+- `content/charts/` — One JSON file per chart, rendered in posts with `::data-chart`. `server/routes/data/blog/` serves each as a CSV and JSON download. See `.claude/skills/blog-cycle/references/charts.md`
 
 **Content system:** Blog and project collections defined in `content.config.ts`. Fetched via `queryCollection()` composable. Blog posts support draft mode. Projects have a `featured` flag for homepage carousel and a `type` enum (video/code). Content is indexed via SQLite at build time (no runtime database needed).
 

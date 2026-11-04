@@ -1,0 +1,25 @@
+{
+  "title": "Radial bar",
+  "kind": "radialBar",
+  "rows": [
+    {
+      "label": "Assistant",
+      "v": 71
+    },
+    {
+      "label": "Coding",
+      "v": 28
+    },
+    {
+      "label": "Vision",
+      "v": 1
+    }
+  ],
+  "series": [
+    {
+      "key": "v",
+      "label": "Share",
+      "suffix": "%"
+    }
+  ]
+}

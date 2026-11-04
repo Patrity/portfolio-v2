@@ -17,6 +17,249 @@
   --color-green-950: #0c2604;
 }
 
+/* ===== Data charts ===== */
+
+/* Categorical slots and surfaces come from the dataviz reference palette, validated per mode.
+   Dark steps are selected, not flipped. */
+.data-chart {
+  --chart-1: #2e850b;
+  --chart-2: #2a78d6;
+  --chart-3: #eb6834;
+  --chart-4: #6250d6;
+  --chart-5: #e87ba4;
+  --chart-6: #eda100;
+  --chart-7: #1baf7a;
+  --chart-8: #e34948;
+  --chart-cell-empty: rgba(11, 11, 11, 0.07);
+  --chart-muted: #898781;
+  --chart-ink-2: #52514e;
+  --chart-grid: rgba(11, 11, 11, 0.1);
+  --chart-surface: #fcfcfb;
+
+  --vis-font-family: inherit;
+  --vis-axis-tick-label-color: #52514e;
+  --vis-axis-label-color: #52514e;
+  --vis-axis-grid-color: var(--chart-grid);
+  --vis-axis-domain-color: var(--chart-grid);
+  --vis-tooltip-background-color: #ffffff;
+  --vis-tooltip-text-color: #0b0b0b;
+  --vis-tooltip-border-color: rgba(11, 11, 11, 0.12);
+  --vis-legend-label-color: #52514e;
+  --vis-crosshair-line-stroke-color: #52514e;
+  --vis-plotline-label-color: #52514e;
+  --vis-timeline-row-even-fill-color: transparent;
+  --vis-timeline-row-odd-fill-color: color-mix(in oklab, var(--chart-muted) 7%, transparent);
+  --vis-timeline-label-color: #52514e;
+  --vis-map-feature-color: #e4e3df;
+  --vis-map-boundary-color: var(--chart-surface);
+  --vis-map-point-label-text-color-light: #0b0b0b;
+  --vis-radial-bar-background-color: color-mix(in oklab, var(--chart-muted) 18%, transparent);
+  --vis-donut-background-color: color-mix(in oklab, var(--chart-muted) 18%, transparent);
+  --vis-donut-central-label-text-color: #0b0b0b;
+  --vis-donut-central-sub-label-text-color: #52514e;
+  --vis-radial-bar-central-label-text-color: #0b0b0b;
+  --vis-sankey-node-label-color: #0b0b0b;
+  --vis-chord-diagram-label-text-fill-color-bright: #0b0b0b;
+  --vis-treemap-label-text-color: #fff;
+
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--chart-1) 30%, var(--chart-grid));
+  border-radius: 0.875rem;
+  background-color: var(--chart-surface);
+  background-image:
+    radial-gradient(ellipse 70% 180px at 100% 0, color-mix(in oklab, var(--chart-1) 14%, transparent), transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v33L28 65 0 49V16zM0 49v48M56 49v48M28 65v32' fill='none' stroke='%2346c211' stroke-opacity='.055'/%3E%3C/svg%3E");
+  padding: 1.5rem;
+}
+
+.dc-title {
+  font-family: var(--font-teko);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ui-text-highlighted);
+}
+
+.dc-number {
+  font-family: var(--font-teko);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--chart-1);
+}
+.dc-number-muted { color: var(--chart-muted); }
+.dark .dc-number { color: #46c211; }
+.dark .dc-number-muted { color: var(--chart-muted); }
+
+.dc-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+}
+
+.dc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.dc-stat {
+  border-left: 2px solid var(--chart-1);
+  padding-left: 0.625rem;
+}
+
+.dc-chip {
+  border: 1px solid var(--chart-grid);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms, border-color 150ms;
+}
+.dc-chip:hover { color: var(--ui-text-highlighted); border-color: var(--chart-1); }
+.dc-chip:disabled { cursor: default; opacity: 0.6; }
+.dc-chip-on {
+  background: var(--chart-1);
+  border-color: var(--chart-1);
+  color: #fff;
+}
+.dc-chip-on:hover { color: #fff; }
+
+.dc-hex-key, .dc-dot { display: inline-block; width: 0.625rem; height: 0.625rem; }
+.dc-hex-key { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.dc-dot { border-radius: 999px; }
+.dark .dc-hive-lit { filter: drop-shadow(0 0 1.5px color-mix(in oklab, var(--chart-1) 60%, transparent)); }
+
+/* Heat matrix */
+.dc-matrix-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 15rem) repeat(var(--dc-cols), minmax(3rem, 4.25rem));
+  align-items: center;
+  column-gap: 0.125rem;
+  min-height: 3rem;
+}
+.dc-hex-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-text-muted);
+  clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+}
+.dc-hex-strong { color: #fff; }
+.dc-hex-none { background: transparent; }
+
+/* Dumbbell */
+.dc-dumbbell-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 30%) 1fr 3.5rem;
+  align-items: center;
+  column-gap: 0.5rem;
+  min-height: 2.75rem;
+}
+.dc-dumbbell-delta { text-align: right; }
+.dc-dumbbell-track { position: relative; height: 2rem; }
+.dc-dumbbell-axis { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--chart-grid); }
+.dc-dumbbell-bar { position: absolute; top: calc(50% - 2px); height: 4px; border-radius: 2px; }
+.dc-dumbbell-dot {
+  position: absolute;
+  top: 50%;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--chart-surface);
+}
+.dc-dumbbell-dot-b { width: 0.8125rem; height: 0.8125rem; }
+.dc-dumbbell-value {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 559px) {
+  .dc-dumbbell-row { grid-template-columns: 1fr 3rem; margin-bottom: 0.5rem; }
+  .dc-dumbbell-label { grid-column: 1 / -1; }
+}
+
+/* Slopegraph */
+.dc-slope-head, .dc-slope { --dc-slope-gutter: 34%; }
+.dc-slope-head { display: grid; grid-template-columns: var(--dc-slope-gutter) 1fr var(--dc-slope-gutter); margin-bottom: 0.5rem; }
+.dc-slope { position: relative; }
+.dc-slope-lines { position: absolute; left: var(--dc-slope-gutter); right: var(--dc-slope-gutter); top: 0; width: calc(100% - 2 * var(--dc-slope-gutter)); height: 100%; overflow: visible; }
+.dc-slope-lines line { stroke-width: 2.5; }
+.dc-slope-label { position: absolute; width: calc(var(--dc-slope-gutter) - 0.75rem); transform: translateY(-50%); }
+.dc-slope-left { left: 0; text-align: right; }
+.dc-slope-right { right: 0; }
+.dc-slope-dot {
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--chart-surface);
+}
+
+/* Tick strip */
+.dc-frames { position: relative; height: 2.25rem; overflow: hidden; border-radius: 0.375rem; background: var(--chart-cell-empty); }
+.dc-frames-grid { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--chart-grid); }
+.dc-frames-tick { position: absolute; top: 0.375rem; bottom: 0.375rem; border-radius: 2px; box-shadow: inset -1px 0 0 var(--chart-surface); }
+
+/* Scatter whisker */
+.dc-whisker { position: absolute; width: 2px; margin-left: -1px; background: color-mix(in oklab, var(--chart-muted) 60%, transparent); border-radius: 1px; }
+
+/* Render race */
+.dc-race { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.25rem; align-items: center; }
+.dc-race-tracks { display: flex; flex-direction: column; gap: 0.875rem; min-width: 0; }
+.dc-race-bar { height: 0.625rem; overflow: hidden; border-radius: 999px; background: var(--chart-cell-empty); }
+.dc-race-fill { height: 100%; border-radius: 999px; background: var(--chart-1); }
+.dc-race-fill-muted { background: var(--chart-muted); }
+.dc-race-result { display: flex; align-items: baseline; gap: 0.625rem; transition: opacity 200ms; }
+@media (max-width: 559px) {
+  .data-chart { padding: 1rem; }
+  .dc-race { grid-template-columns: 1fr; }
+}
+
+.dark .data-chart {
+  --chart-1: #39a10e;
+  --chart-2: #3987e5;
+  --chart-3: #d95926;
+  --chart-4: #9085e9;
+  --chart-5: #d55181;
+  --chart-6: #c98500;
+  --chart-7: #199e70;
+  --chart-8: #e66767;
+  --chart-cell-empty: rgba(255, 255, 255, 0.08);
+  --chart-ink-2: #c3c2b7;
+  --chart-grid: rgba(255, 255, 255, 0.1);
+  --chart-surface: #1a1a19;
+
+  --vis-axis-tick-label-color: #c3c2b7;
+  --vis-axis-label-color: #c3c2b7;
+  --vis-tooltip-background-color: #262624;
+  --vis-tooltip-text-color: #f0efec;
+  --vis-tooltip-border-color: rgba(255, 255, 255, 0.14);
+  --vis-legend-label-color: #c3c2b7;
+  --vis-crosshair-line-stroke-color: #c3c2b7;
+  --vis-plotline-label-color: #c3c2b7;
+  --vis-timeline-label-color: #c3c2b7;
+  --vis-map-feature-color: #383835;
+  --vis-map-point-label-text-color-light: #f0efec;
+  --vis-donut-central-label-text-color: #f0efec;
+  --vis-donut-central-sub-label-text-color: #c3c2b7;
+  --vis-radial-bar-central-label-text-color: #f0efec;
+  --vis-sankey-node-label-color: #f0efec;
+  --vis-chord-diagram-label-text-fill-color-bright: #f0efec;
+}
+
 /* ===== Animations ===== */
 
 @keyframes float {

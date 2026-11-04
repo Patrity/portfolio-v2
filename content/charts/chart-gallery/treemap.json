@@ -1,0 +1,38 @@
+{
+  "title": "Treemap",
+  "kind": "treemap",
+  "rows": [
+    {
+      "group": "Local",
+      "label": "Assistant",
+      "v": 71
+    },
+    {
+      "group": "Local",
+      "label": "Coding",
+      "v": 28
+    },
+    {
+      "group": "Remote",
+      "label": "Vision",
+      "v": 6
+    },
+    {
+      "group": "Remote",
+      "label": "Search",
+      "v": 9
+    }
+  ],
+  "series": [
+    {
+      "key": "v",
+      "label": "Share"
+    }
+  ],
+  "options": {
+    "levels": [
+      "group",
+      "label"
+    ]
+  }
+}

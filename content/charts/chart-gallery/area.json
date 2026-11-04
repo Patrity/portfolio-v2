@@ -1,0 +1,56 @@
+{
+  "title": "Stacked area with draggable brush",
+  "kind": "area",
+  "x": "month",
+  "rows": [
+    {
+      "month": 1,
+      "a": 12,
+      "b": 5
+    },
+    {
+      "month": 2,
+      "a": 18,
+      "b": 9
+    },
+    {
+      "month": 3,
+      "a": 14,
+      "b": 12
+    },
+    {
+      "month": 4,
+      "a": 22,
+      "b": 15
+    },
+    {
+      "month": 5,
+      "a": 30,
+      "b": 16
+    },
+    {
+      "month": 6,
+      "a": 26,
+      "b": 21
+    }
+  ],
+  "series": [
+    {
+      "key": "a",
+      "label": "Series A",
+      "color": 1
+    },
+    {
+      "key": "b",
+      "label": "Series B",
+      "color": 2
+    }
+  ],
+  "max": 60,
+  "options": {
+    "brush": [
+      2,
+      5
+    ]
+  }
+}

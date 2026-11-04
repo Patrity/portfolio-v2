@@ -1,0 +1,39 @@
+{
+  "title": "Scatter with point labels and free brush",
+  "kind": "scatter",
+  "x": "watts",
+  "xLabel": "Watts",
+  "yLabel": "TFLOPS",
+  "rows": [
+    {
+      "watts": 200,
+      "t": 45,
+      "label": "A"
+    },
+    {
+      "watts": 250,
+      "t": 72,
+      "label": "B"
+    },
+    {
+      "watts": 300,
+      "t": 98,
+      "label": "C"
+    },
+    {
+      "watts": 350,
+      "t": 116,
+      "label": "D"
+    }
+  ],
+  "series": [
+    {
+      "key": "t",
+      "label": "TFLOPS"
+    }
+  ],
+  "options": {
+    "freeBrush": true,
+    "pointLabelKey": "label"
+  }
+}
