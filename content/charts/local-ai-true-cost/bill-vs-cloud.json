@@ -1,0 +1,62 @@
+{
+  "title": "The same 6.7 billion tokens, billed two ways",
+  "subtitle": "One hex is one dollar. All-time local coder workload since April 2026.",
+  "kind": "hive",
+  "stats": [
+    {
+      "value": "≈27x",
+      "label": "cheaper on marginal cost"
+    },
+    {
+      "value": "$0.1395",
+      "label": "per kWh for my electricity"
+    }
+  ],
+  "options": {
+    "columns": 42,
+    "fields": [
+      {
+        "label": "My rig, electricity only",
+        "value": "$35.85",
+        "segments": [
+          {
+            "count": 36,
+            "color": 1,
+            "label": "Rig"
+          }
+        ]
+      },
+      {
+        "label": "OpenRouter, same tokens at Qwen3.6-35B-A3B rates",
+        "note": "$0.14/M input, $1.00/M output",
+        "value": "$961 est.",
+        "segments": [
+          {
+            "count": 961,
+            "color": "muted",
+            "label": "Cloud"
+          }
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "label": "My rig (electricity)",
+      "cost": 35.85
+    },
+    {
+      "label": "OpenRouter (estimated)",
+      "cost": 961
+    }
+  ],
+  "series": [
+    {
+      "key": "cost",
+      "label": "Cost",
+      "prefix": "$",
+      "decimals": 2
+    }
+  ],
+  "footnote": "Marginal electricity only: excludes idle draw, cooling, and hardware."
+}

@@ -94,7 +94,8 @@ Here it is. One box, one room, an audience of bots.
 | Movement only | 50 | 0 | 0.3 to 0.4 ms | flat | trivial |
 | Combat | ~45 | 66 | **50 to 65 ms** | ~7 ms | saturated |
 
-![Chart comparing tick time against the 50ms budget: 50 players moving costs 0.4ms, a barely visible sliver, while 45 players fighting costs 50 to 65ms and crosses the budget line entirely](/images/blog/game-server-scaling/tick-budget.svg)
+::data-chart{chart="game-server-scaling/tick-budget"}
+::
 
 Combat is roughly **150 times heavier per tick than movement.** Same server, same room, same map. The only variable is whether anyone is swinging.
 
@@ -122,7 +123,8 @@ I run this on an OVH dedicated box. Xeon D-1540, eight cores, 2.0GHz base, and 6
 
 Then I did the division.
 
-![Chart comparing what limits the same server: 62GB of RAM allows roughly 200 to 300 rooms, while the usable CPU cores allow only 8 to 12 busy rooms, a gap of about 25 times](/images/blog/game-server-scaling/ram-vs-cpu.svg)
+::data-chart{chart="game-server-scaling/ram-vs-cpu"}
+::
 
 An idle process costs about 160MB, and a fully maxed combat room adds roughly another 150MB on top. With 62GB I can hold two or three hundred rooms without breathing hard. But that same maxed room eats a whole core, and after leaving headroom for Redis and the world-server and the proxy stack I have eight to ten usable cores.
 
@@ -138,7 +140,8 @@ Minecraft players figured this out years ago. MC's main tick is also single-thre
 
 Same rules apply to me. A modern ~5GHz Zen 5 core does roughly 2.5 to 3 times the tick work of my 2015-era Xeon core, which would take that ~50 player combat ceiling up to something like 120 to 150.
 
-![Dot plot of monthly cost versus estimated concurrent combat players for four server configs: a shared-vCPU DigitalOcean box at 48 dollars marked unreliable, an EPYC 4245P at 134 dollars, a Ryzen 7 9700X at 77 dollars offering the best value, and a Ryzen 7 9800X3D at 179 dollars](/images/blog/game-server-scaling/hardware-value.svg)
+::data-chart{chart="game-server-scaling/hardware-value"}
+::
 
 The **$77 Ryzen 7 9700X** wins outright. It lands at roughly 90% of the 9800X3D's per-core throughput for under half the money. The X3D is genuinely better for dense combat (its 3D V-Cache keeps the entity-iteration loop cache-resident, same reason it wins Factorio benchmarks), but not $102-a-month better for a game currently serving nobody.
 

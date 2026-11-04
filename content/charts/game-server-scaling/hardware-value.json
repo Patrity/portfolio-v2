@@ -1,0 +1,96 @@
+{
+  "title": "The $77 box beats the $179 box",
+  "subtitle": "Monthly cost against estimated concurrent combat players. Up and to the left is value, and each whisker is the estimated range.",
+  "kind": "scatter",
+  "x": "cost",
+  "xLabel": "Monthly cost",
+  "yLabel": "Combat players",
+  "height": 400,
+  "min": 0,
+  "max": 1350,
+  "rows": [
+    {
+      "label": "Ryzen 7 9700X",
+      "show": "Ryzen 7 9700X",
+      "cost": 77,
+      "mid": 850.0,
+      "yLow": 700,
+      "yHigh": 1000,
+      "_labels": {
+        "mid": "~700 to 1000"
+      },
+      "_color": 1,
+      "_pos": "right",
+      "_size": 16,
+      "_phone": true
+    },
+    {
+      "label": "Ryzen 7 9800X3D",
+      "show": "Ryzen 7 9800X3D",
+      "cost": 179,
+      "mid": 1050.0,
+      "yLow": 900,
+      "yHigh": 1200,
+      "_labels": {
+        "mid": "~900 to 1200"
+      },
+      "_color": "muted",
+      "_pos": "left",
+      "_size": 16,
+      "_phone": true
+    },
+    {
+      "label": "EPYC 4245P",
+      "show": "EPYC 4245P",
+      "cost": 134,
+      "mid": 600.0,
+      "yLow": 500,
+      "yHigh": 700,
+      "_labels": {
+        "mid": "~500 to 700"
+      },
+      "_color": "muted",
+      "_pos": "right",
+      "_size": 16,
+      "_phone": true
+    },
+    {
+      "label": "DigitalOcean 4c / 8GB",
+      "show": "DigitalOcean 4c / 8GB",
+      "cost": 48,
+      "mid": 200.0,
+      "yLow": 150,
+      "yHigh": 250,
+      "_labels": {
+        "mid": "~150 to 250"
+      },
+      "_color": "muted",
+      "_pos": "right",
+      "_size": 16,
+      "_phone": true
+    }
+  ],
+  "series": [
+    {
+      "key": "mid",
+      "label": "Estimated players"
+    }
+  ],
+  "stats": [
+    {
+      "value": "~9 to 13",
+      "label": "players per dollar on the 9700X"
+    },
+    {
+      "value": "~5 to 7",
+      "label": "players per dollar on the 9800X3D"
+    }
+  ],
+  "options": {
+    "xMin": 20,
+    "xMax": 210,
+    "xPrefix": "$",
+    "pointLabelKey": "show"
+  },
+  "footnote": "Estimates, not benchmarks. Scaled from one measured point (Xeon D-1540, ~50 players/core) by single-thread throughput. Light and social players run several times higher. DigitalOcean uses shared vCPUs, and steal time makes it unreliable."
+}

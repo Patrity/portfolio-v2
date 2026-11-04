@@ -1,0 +1,64 @@
+{
+  "title": "Where 6.66 billion input tokens actually went",
+  "subtitle": "All-time input tokens by workload, from LiteLLM spend logs (April to July 2026). Area is tokens.",
+  "kind": "treemap",
+  "height": 300,
+  "stats": [
+    {
+      "value": "$25.77",
+      "label": "Always-on assistant: 4.75B tokens, 71.4%"
+    },
+    {
+      "value": "$9.66",
+      "label": "Agentic coding: 1.88B tokens, 28.2%"
+    },
+    {
+      "value": "$0.12",
+      "label": "Frigate cameras: 15.6M tokens, 0.23%"
+    },
+    {
+      "value": "$0.22",
+      "label": "MyMind and agents: 13.6M tokens, 0.20%"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Always-on assistant (Hermes)",
+      "tokens": 4.75,
+      "note": "$25.77 electricity, 71.4%",
+      "_color": 1
+    },
+    {
+      "label": "Agentic coding (opencode)",
+      "tokens": 1.88,
+      "note": "$9.66 electricity, 28.2%",
+      "_color": 2
+    },
+    {
+      "label": "Vision (Frigate)",
+      "tokens": 0.0156,
+      "note": "$0.12 electricity, 0.23%",
+      "_color": 3
+    },
+    {
+      "label": "Second brain (MyMind)",
+      "tokens": 0.0136,
+      "note": "$0.22 electricity, 0.20%",
+      "_color": 4
+    }
+  ],
+  "series": [
+    {
+      "key": "tokens",
+      "label": "Input tokens (billions)",
+      "suffix": "B",
+      "decimals": 2
+    }
+  ],
+  "options": {
+    "levels": [
+      "label"
+    ]
+  },
+  "footnote": "Dollar figures are electricity. The two smallest tiles are the slivers along the bottom edge. They really are that small. Excludes 71.6M system health-check tokens with no API key."
+}

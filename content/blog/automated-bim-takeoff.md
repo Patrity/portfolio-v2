@@ -62,7 +62,8 @@ And reality had opinions:
 
 Here's the part I still have trouble saying with a straight face. Piping, concrete, structural steel, electrical, and equipment.. the full quantity extraction for a scope I can only legally describe as "a lot of commas".. came out of that database in four working days.
 
-![Timeline chart: five trades of takeoff milestones across four working days in July 2026, extracted from one 923 MB Navisworks model holding 77,403 objects. Day 1 piping and concrete, day 2 steel and electrical inventory, day 3 CSI classification, day 4 electrical quantities and equipment imports.](/images/blog/automated-bim-takeoff/takeoff-timeline.svg)
+::data-chart{chart="automated-bim-takeoff/takeoff-timeline"}
+::
 
 Day one was piping and concrete. Day two, the steel turned up in the Tekla file and the electrical family inventory came together. Day three, every line got mapped to CSI codes. Day four, the electrical quantity basis settled and the equipment imports landed. Ask anyone who's done this manually what that calendar usually looks like. Then ask them to say it without swearing.
 

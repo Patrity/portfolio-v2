@@ -62,6 +62,9 @@ So when I tell you the MoE is faster, read it as *faster despite me stacking the
 | Decode (long context) | 106 tok/s | **165 tok/s** | 1.6x |
 | Throughput @ 4 concurrent | 182 tok/s | **220 tok/s** | 1.2x |
 
+::data-chart{chart="local-ai-moe-vs-dense/advantage"}
+::
+
 The headline isn't the decode rate. It's the prefill. **5.5x faster to chew through a long prompt.**
 
 Here's why that one matters more than the rest. The MoE only fires 3B parameters per token, so reading a giant prompt (a whole file, a wall of tool output, a stuffed system prompt) is dramatically cheaper than the dense 27B dragging all 27B params across every single input token. For interactive chat the decode speed is what you feel. For agentic work, where every turn re-reads a mountain of context before it writes a single word, prefill is the tax you pay on every loop. The MoE basically stops charging it.

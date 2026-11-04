@@ -1,0 +1,61 @@
+{
+  "title": "I bought 62GB of RAM to solve a CPU problem",
+  "subtitle": "One hex is one game room the same box could hold. Xeon D-1540, 8c/16t, 62GB.",
+  "kind": "hive",
+  "stats": [
+    {
+      "value": "~25x",
+      "label": "over-provisioned on the wrong resource"
+    }
+  ],
+  "options": {
+    "columns": 40,
+    "fields": [
+      {
+        "label": "What 62 GB of RAM allows",
+        "note": "Bright is the low estimate, dim is the high one",
+        "value": "~200 to 300",
+        "total": 300,
+        "segments": [
+          {
+            "count": 200,
+            "color": "muted",
+            "label": "Low estimate"
+          }
+        ]
+      },
+      {
+        "label": "What 8 to 10 usable cores allow",
+        "note": "The actual ceiling, in busy rooms",
+        "value": "~8 to 12",
+        "total": 12,
+        "segments": [
+          {
+            "count": 8,
+            "color": 1,
+            "label": "Low estimate"
+          }
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "label": "What 62 GB of RAM allows",
+      "low": 200,
+      "high": 300
+    },
+    {
+      "label": "What 8 to 10 usable cores allow",
+      "low": 8,
+      "high": 12
+    }
+  ],
+  "series": [
+    {
+      "key": "range",
+      "label": "Rooms"
+    }
+  ],
+  "footnote": "Measured: ~160MB per idle process, plus ~150MB for a maxed combat room. That same room eats a full core. Box idles at 3-4% CPU, ~3GB RAM."
+}

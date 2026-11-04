@@ -97,7 +97,8 @@ I set those per-token prices on the local models and backfilled every request Li
 
 Then I priced the identical token volume at OpenRouter's rate for Qwen3.6-35B-A3B, the exact architecture Ornith is fine-tuned from, at $0.14/M in and $1.00/M out. Same tokens, their bill: **~$961**.
 
-![Bar chart comparing the all-time cost of 6.7 billion tokens: $35.85 of local electricity vs an estimated $961 at OpenRouter rates, roughly 27 times more](/images/blog/local-ai-true-cost/bill-vs-cloud.svg)
+::data-chart{chart="local-ai-true-cost/bill-vs-cloud"}
+::
 
 That's ~27x cheaper on marginal cost, and OpenRouter's open-model pricing is *already* the cheap option. Input tokens are the absurd part: 31x cheaper locally, on the exact token type my agentic workload mainlines.
 
@@ -107,7 +108,8 @@ Before anyone yells at me (again), yes, the comparison is electricity vs fully-l
 
 Backfilling spend meant I could finally answer a question I'd never thought to ask: what is actually *eating* my rig? I mapped every API key to its workload and grouped all-time usage.
 
-![Bar chart of all-time input tokens by workload: the always-on assistant used 4.75 billion (71.4%), agentic coding 1.88 billion (28.2%), vision and security 15.6 million (0.23%), and the second brain 13.6 million (0.20%)](/images/blog/local-ai-true-cost/token-attribution.svg)
+::data-chart{chart="local-ai-true-cost/token-attribution"}
+::
 
 The results broke my mental model of my own homelab:
 
@@ -116,7 +118,8 @@ The results broke my mental model of my own homelab:
 - **The "second brain" is a rounding error.** My knowledge base and memory agents, the thing people assume is the token hog, used 13.6 million tokens all-time. Twenty-two cents. The chat agent out-consumed it 350x, purely by never shutting up.
 - **Vision is cheap and bursty.** The security cameras fire thousands of tiny ~1.9K-token requests. 5% of requests, 0.23% of tokens.
 
-![Grouped bar chart comparing each workload's share of requests vs share of input tokens: the assistant is 82% of requests and 71% of tokens, coding is 12% of requests but 28% of tokens, vision is 5% of requests and 0.2% of tokens, second brain is 1.5% of requests and 0.2% of tokens](/images/blog/local-ai-true-cost/requests-vs-tokens.svg)
+::data-chart{chart="local-ai-true-cost/requests-vs-tokens"}
+::
 
 ## Three Traps I Sprung So You Don't Have To
 

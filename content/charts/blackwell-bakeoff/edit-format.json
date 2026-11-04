@@ -1,0 +1,107 @@
+{
+  "title": "The code was fine. The edits would not apply.",
+  "subtitle": "Out of every 100 responses, how many came back as a well-formed edit the harness could use.",
+  "kind": "hive",
+  "options": {
+    "columns": 25,
+    "fields": [
+      {
+        "label": "Ornith-1.5, full run",
+        "note": "134 malformed, 37 truncated across 225 exercises",
+        "value": "62.7%",
+        "segments": [
+          {
+            "count": 63,
+            "color": 1,
+            "label": "Well-formed"
+          },
+          {
+            "count": 29,
+            "color": 3,
+            "label": "Malformed"
+          },
+          {
+            "count": 8,
+            "color": 6,
+            "label": "Truncated"
+          }
+        ]
+      },
+      {
+        "label": "Qwen3.8-Flash-Next, full run",
+        "note": "14 malformed, 0 truncated",
+        "value": "96.4%",
+        "segments": [
+          {
+            "count": 96,
+            "color": 1,
+            "label": "Well-formed"
+          },
+          {
+            "count": 4,
+            "color": 3,
+            "label": "Malformed"
+          }
+        ]
+      },
+      {
+        "label": "Ornith-1.5, asked for search-and-replace diffs",
+        "note": "20-exercise format probe",
+        "value": "40%",
+        "segments": [
+          {
+            "count": 40,
+            "color": 1,
+            "label": "Well-formed"
+          },
+          {
+            "count": 60,
+            "color": 3,
+            "label": "Malformed"
+          }
+        ]
+      },
+      {
+        "label": "Ornith-1.5, asked to rewrite whole files",
+        "note": "Same 20-exercise probe",
+        "value": "100%",
+        "segments": [
+          {
+            "count": 100,
+            "color": 1,
+            "label": "Well-formed"
+          }
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "label": "Ornith-1.5, full run",
+      "share": 62.7,
+      "note": "134 malformed, 37 truncated"
+    },
+    {
+      "label": "Qwen3.8-Flash-Next, full run",
+      "share": 96.4,
+      "note": "14 malformed, 0 truncated"
+    },
+    {
+      "label": "Ornith-1.5, diffs probe",
+      "share": 40
+    },
+    {
+      "label": "Ornith-1.5, whole-file probe",
+      "share": 100
+    }
+  ],
+  "series": [
+    {
+      "key": "share",
+      "label": "Well-formed",
+      "suffix": "%",
+      "decimals": 1
+    }
+  ],
+  "footnote": "Each field is rounded to 100 cells, and the malformed and truncated split is proportional. Two separate probes with different sample sizes, shown together because the second explains the first. Anything not well-formed in the 20-exercise probe is drawn as malformed."
+}

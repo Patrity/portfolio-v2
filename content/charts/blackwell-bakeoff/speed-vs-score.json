@@ -1,0 +1,51 @@
+{
+  "title": "The fast model lost the only test that ran the code",
+  "subtitle": "Same two models, same card. Each side is indexed to its own winner, so the crossing is the story.",
+  "kind": "slope",
+  "stats": [
+    {
+      "value": "2.1x",
+      "label": "faster decode for Ornith-1.5"
+    },
+    {
+      "value": "2.2x",
+      "label": "more of the benchmark solved by Qwen3.8-Flash-Next"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Ornith-1.5-35B-A3B",
+      "left": 100,
+      "right": 44.9,
+      "leftText": "143.8 tok/s",
+      "rightText": "28.9%",
+      "_color": 3
+    },
+    {
+      "label": "Qwen3.8-Flash-Next",
+      "left": 48.7,
+      "right": 100,
+      "leftText": "70.0 tok/s",
+      "rightText": "64.4%",
+      "_color": 1
+    }
+  ],
+  "series": [
+    {
+      "key": "left",
+      "label": "Decode, indexed to the winner"
+    },
+    {
+      "key": "right",
+      "label": "Pass@2, indexed to the winner"
+    }
+  ],
+  "options": {
+    "leftLabel": "Decode speed at 2.4K prompt",
+    "rightLabel": "Aider polyglot, compiled and tested",
+    "height": 280,
+    "min": 30,
+    "max": 105
+  },
+  "footnote": "Aider polyglot pass@2 over 225 exercises. Paired McNemar test on identical exercises: p = 1.1e-17."
+}

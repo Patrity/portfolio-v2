@@ -1,0 +1,80 @@
+{
+  "title": "The accidental breakthrough",
+  "subtitle": "Generation speed on the 122B MoE as CPU threads went up.",
+  "kind": "area",
+  "x": "threads",
+  "xLabel": "CPU threads",
+  "yLabel": "Tokens/sec",
+  "height": 320,
+  "min": 0,
+  "max": 30,
+  "rows": [
+    {
+      "threads": 4,
+      "tps": 6.2
+    },
+    {
+      "threads": 8,
+      "tps": 11.1
+    },
+    {
+      "threads": 16,
+      "tps": 18.4
+    },
+    {
+      "threads": 24,
+      "tps": 22.5
+    },
+    {
+      "threads": 32,
+      "tps": 25.2
+    }
+  ],
+  "series": [
+    {
+      "key": "tps",
+      "label": "Tokens/sec",
+      "color": 1,
+      "decimals": 1
+    }
+  ],
+  "options": {
+    "points": [
+      {
+        "x": 4,
+        "y": 6.2,
+        "text": "6.2",
+        "sub": "-44%",
+        "align": "right"
+      },
+      {
+        "x": 8,
+        "y": 11.1,
+        "text": "11.1",
+        "sub": "baseline",
+        "align": "left"
+      },
+      {
+        "x": 16,
+        "y": 18.4,
+        "text": "18.4",
+        "sub": "+66%",
+        "align": "left"
+      },
+      {
+        "x": 24,
+        "y": 22.5,
+        "text": "22.5",
+        "sub": "+103%",
+        "align": "left"
+      },
+      {
+        "x": 32,
+        "y": 25.2,
+        "text": "25.2",
+        "sub": "+127%",
+        "align": "left"
+      }
+    ]
+  }
+}

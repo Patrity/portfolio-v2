@@ -52,7 +52,8 @@ First thing I did was move a model I already run onto it. Same model, same quant
 
 Under actual batching the gap got embarrassing:
 
-![Grouped bar chart comparing aggregate throughput on two RTX 3090s in tensor-parallel against one RTX PRO 6000 running the same Ornith-1.5-35B-A3B model: at 1 concurrent request 153.9 versus 200.0 tokens per second, at 8 concurrent 667.6 versus 1049.2, and at 32 concurrent 758.4 versus 2072.3, a 2.7 times gain](/images/blog/blackwell-bakeoff/one-card-vs-two.svg)
+::data-chart{chart="blackwell-bakeoff/one-card-vs-two"}
+::
 
 At 32 concurrent requests one card did 2,072 tokens per second against 758 for the pair, and time-to-first-token dropped from 11.76 seconds to 1.57.
 
@@ -72,6 +73,9 @@ Single-stream decode in tokens per second, at roughly 2.4K, 38K and 151K prompt 
 | Qwen3.8-Flash-Next Q3_K_XL, llama.cpp | 70 | 54 | 28 |
 | Qwen3.8-27B dense FP8, vLLM | 46.1 | 48.2 | 40.2 |
 | GLM-5.3-Flash IQ2_XXS, llama.cpp fork | 32.7 | 19.7 *(at 21K)* | .. |
+
+::data-chart{chart="blackwell-bakeoff/decode-by-depth"}
+::
 
 Ornith won. Ornith won at every depth, by a lot, and it kept winning the harder I pushed.
 
@@ -114,7 +118,8 @@ That's the bug I'd pay money to never hit again. A crash you can see. A plausibl
 
 I raised the cap and ran it properly.
 
-![Two panels showing a reversal between the same two models. Top panel, decode speed: Ornith-1.5-35B-A3B reaches 143.8 tokens per second against 70 for Qwen3.8-Flash-Next. Bottom panel, Aider polyglot pass at 2 across 225 compiled and tested exercises: Ornith scores 28.9 percent against 64.4 percent for Qwen3.8-Flash-Next, a paired McNemar p value of 1.1e-17](/images/blog/blackwell-bakeoff/speed-vs-score.svg)
+::data-chart{chart="blackwell-bakeoff/speed-vs-score"}
+::
 
 Ornith scored **28.9 percent**. Flash-next scored **64.4 percent**. Same 225 exercises, same harness, same afternoon.
 
@@ -122,7 +127,8 @@ Because both models saw identical problems, exercise difficulty cancels out and 
 
 Per language it wasn't a fight either:
 
-![Grouped bar chart of Aider polyglot pass at 2 by language. Ornith-1.5-35B-A3B scores 35.3 percent on Python, 40.8 on JavaScript, 28.2 on Go, 34.6 on C++ and 27.7 on Java. Qwen3.8-Flash-Next scores 82.4, 81.6, 71.8, 69.2 and 66.0 on the same languages. Rust is omitted because the benchmark container has a broken cargo toolchain and both models score zero](/images/blog/blackwell-bakeoff/per-language.svg)
+::data-chart{chart="blackwell-bakeoff/per-language"}
+::
 
 Two notes on this bench, both on me. Both models scored 0.0 on Rust, purely due to an error in my setup of the container. I had enough data at this point and did not feel the need to rerun with Rust enabled. And I had thinking flagged off on Ornith, which is just due to the way I use the model, while I left it on with Qwen3.8.
 
@@ -134,7 +140,8 @@ So what actually happened? The mechanism is the best part.
 
 Ornith can write code. What Ornith cannot do is reliably emit a valid search-and-replace edit block. Its output was well-formed 62.7 percent of the time. Flash-next managed 96.4 percent and never got truncated once.
 
-![Two panels on edit-format compliance. Top, across the full 225-exercise run: Ornith-1.5 returns a well-formed edit 62.7 percent of the time with 134 malformed and 37 truncated responses, while Qwen3.8-Flash-Next returns 96.4 percent well formed with 14 malformed and none truncated. Bottom, a 20-exercise probe on Ornith-1.5 alone: 40 percent well formed when asked for search-and-replace diffs, against 100 percent when asked to rewrite whole files](/images/blog/blackwell-bakeoff/edit-format.svg)
+::data-chart{chart="blackwell-bakeoff/edit-format"}
+::
 
 Forty percent well-formed when asked for diffs. One hundred percent when asked to rewrite whole files. The intelligence was there the entire time and it kept falling out of the envelope on the way to disk.
 

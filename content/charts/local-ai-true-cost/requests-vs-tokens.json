@@ -1,0 +1,58 @@
+{
+  "title": "Coding is the heavyweight per request, not per volume",
+  "subtitle": "Each workload's share of requests on the left, and its share of input tokens on the right.",
+  "kind": "slope",
+  "rows": [
+    {
+      "label": "Always-on assistant (Hermes)",
+      "left": 82,
+      "right": 71.4,
+      "leftText": "82%",
+      "rightText": "71.4%",
+      "_color": "muted"
+    },
+    {
+      "label": "Agentic coding (opencode)",
+      "left": 12,
+      "right": 28.2,
+      "leftText": "12%",
+      "rightText": "28.2%",
+      "_color": 1
+    },
+    {
+      "label": "Vision (Frigate)",
+      "left": 5,
+      "right": 0.23,
+      "leftText": "5%",
+      "rightText": "0.23%",
+      "_color": "muted"
+    },
+    {
+      "label": "Second brain (MyMind)",
+      "left": 1.5,
+      "right": 0.2,
+      "leftText": "1.5%",
+      "rightText": "0.20%",
+      "_color": "muted"
+    }
+  ],
+  "series": [
+    {
+      "key": "left",
+      "label": "Share of requests",
+      "suffix": "%"
+    },
+    {
+      "key": "right",
+      "label": "Share of input tokens",
+      "suffix": "%"
+    }
+  ],
+  "options": {
+    "leftLabel": "Share of requests",
+    "rightLabel": "Share of input tokens",
+    "height": 380,
+    "max": 85
+  },
+  "footnote": "Coding averages about 97K tokens per request. 161,905 requests and 6.66B input tokens all-time. System health checks excluded."
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Five trades of takeoff. Four days.",
+  "subtitle": "What shipped each day, straight from the session logs (July 2026). 77,403 objects from one 923 MB Navisworks model.",
+  "kind": "timeline",
+  "x": "label",
+  "height": 340,
+  "rows": [
+    {
+      "label": "Piping",
+      "task": "Full inventory, 7 data tables",
+      "start": 1,
+      "length": 1,
+      "_color": 1
+    },
+    {
+      "label": "Concrete",
+      "task": "Confirmed from two sets",
+      "start": 1,
+      "length": 1,
+      "_color": 2
+    },
+    {
+      "label": "Structural steel",
+      "task": "Found hiding in a Tekla IFC",
+      "start": 2,
+      "length": 1,
+      "_color": 3
+    },
+    {
+      "label": "Electrical",
+      "task": "Family inventory built",
+      "start": 2,
+      "length": 1,
+      "_color": 4
+    },
+    {
+      "label": "Electrical",
+      "task": "Quantity basis settled",
+      "start": 4,
+      "length": 1,
+      "_color": 4
+    },
+    {
+      "label": "Classification",
+      "task": "Lines mapped to CSI codes",
+      "start": 3,
+      "length": 1,
+      "_color": 5
+    },
+    {
+      "label": "Equipment",
+      "task": "Mech + gear imports built",
+      "start": 4,
+      "length": 1,
+      "_color": 6
+    }
+  ],
+  "series": [
+    {
+      "key": "task",
+      "label": "What shipped"
+    },
+    {
+      "key": "start",
+      "label": "Day"
+    }
+  ],
+  "options": {
+    "typeKey": "label",
+    "startKey": "start",
+    "lengthKey": "length",
+    "rowLabelWidth": 120,
+    "xPrefix": "Day ",
+    "xTickValues": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "legend": false,
+    "barLabelKey": "task"
+  },
+  "footnote": "The model's own six search sets never included the steel. The agent found it by reading every file, not the rules. A hardening pass the following week added durable keys and caught a 7.2% double-count."
+}

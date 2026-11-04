@@ -1,0 +1,59 @@
+{
+  "title": "The same room. The only difference is whether they are fighting.",
+  "subtitle": "One second of a 20Hz simulation on one Xeon D-1540 core. Each block is one tick at its p99 time.",
+  "kind": "frames",
+  "options": {
+    "window": 1000,
+    "budget": 50,
+    "tracks": [
+      {
+        "label": "50 players walking around",
+        "note": "Under 1% of the budget, so the core just sits there",
+        "ms": 0.4,
+        "value": "0.4 ms",
+        "color": 1
+      },
+      {
+        "label": "45 players swinging swords (+66 mobs)",
+        "note": "Drawn at the worst case. Ticks start late and the server falls behind",
+        "ms": 65,
+        "value": "50 to 65 ms",
+        "color": 3
+      }
+    ]
+  },
+  "rows": [
+    {
+      "label": "50 players walking around",
+      "low": 0.4,
+      "high": 0.4
+    },
+    {
+      "label": "45 players swinging swords (+66 mobs)",
+      "low": 50,
+      "high": 65
+    }
+  ],
+  "series": [
+    {
+      "key": "range",
+      "label": "Tick p99 (ms)",
+      "suffix": " ms"
+    }
+  ],
+  "stats": [
+    {
+      "value": "~150x",
+      "label": "more per tick for combat than movement"
+    },
+    {
+      "value": "20",
+      "label": "ticks a second is the target"
+    },
+    {
+      "value": "15.4",
+      "label": "ticks a second fit at the 65 ms worst case"
+    }
+  ],
+  "footnote": "Worst case: bots clustered at one spawn point. Measured 2026-06-03. The 15.4 is arithmetic from the 65 ms figure (1,000 / 65), not a separate measurement."
+}

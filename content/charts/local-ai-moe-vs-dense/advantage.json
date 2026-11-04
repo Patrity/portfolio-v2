@@ -1,0 +1,101 @@
+{
+  "title": "The part where sparse embarrasses dense",
+  "subtitle": "Dense set to 1x on every measure, with MoE's multiple alongside it. Further right means a bigger MoE lead.",
+  "kind": "dumbbell",
+  "rows": [
+    {
+      "label": "Prefill time-to-first-token",
+      "note": "3,525-token prompt",
+      "a": 1,
+      "b": 5.5,
+      "delta": "5.5x",
+      "_labels": {
+        "a": "1,531 ms",
+        "b": "279 ms"
+      }
+    },
+    {
+      "label": "Time-to-first-token",
+      "note": "short prompt",
+      "a": 1,
+      "b": 3.4,
+      "delta": "3.4x",
+      "_labels": {
+        "a": "162 ms",
+        "b": "48 ms"
+      }
+    },
+    {
+      "label": "Concurrency at 256K/request",
+      "note": null,
+      "a": 1,
+      "b": 2.6,
+      "delta": "2.6x",
+      "_labels": {
+        "a": "2.39x",
+        "b": "6.10x"
+      }
+    },
+    {
+      "label": "KV cache",
+      "note": null,
+      "a": 1,
+      "b": 2.5,
+      "delta": "2.5x",
+      "_labels": {
+        "a": "169,600",
+        "b": "421,296"
+      }
+    },
+    {
+      "label": "Decode",
+      "note": "single stream",
+      "a": 1,
+      "b": 2.1,
+      "delta": "2.1x",
+      "_labels": {
+        "a": "74 tok/s",
+        "b": "154 tok/s"
+      }
+    },
+    {
+      "label": "Decode",
+      "note": "long context",
+      "a": 1,
+      "b": 1.6,
+      "delta": "1.6x",
+      "_labels": {
+        "a": "106 tok/s",
+        "b": "165 tok/s"
+      }
+    },
+    {
+      "label": "Throughput",
+      "note": "4 concurrent",
+      "a": 1,
+      "b": 1.2,
+      "delta": "1.2x",
+      "_labels": {
+        "a": "182 tok/s",
+        "b": "220 tok/s"
+      }
+    }
+  ],
+  "series": [
+    {
+      "key": "a",
+      "label": "Qwen 27B dense",
+      "color": "muted"
+    },
+    {
+      "key": "b",
+      "label": "Qwen 35B-A3B MoE",
+      "color": 1
+    }
+  ],
+  "options": {
+    "min": 1,
+    "max": 5.5
+  },
+  "footnote": "Concurrency's multiple is rounded from 6.10 / 2.39. Dense still wins on Qwen's published SWE-bench (77.2 vs 73.4) and Terminal-Bench (59.3 vs 51.5), which I didn't re-run."
+}

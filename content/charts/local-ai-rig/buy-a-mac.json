@@ -1,0 +1,56 @@
+{
+  "title": "The \"should I just buy a Mac?\" chart",
+  "subtitle": "Price against tokens per second on a ~120B model. Up and to the left is where you want to be.",
+  "kind": "scatter",
+  "x": "price",
+  "xLabel": "Price",
+  "yLabel": "Tokens/sec",
+  "height": 360,
+  "min": 0,
+  "max": 85,
+  "rows": [
+    {
+      "label": "My 4x 3090 rig",
+      "show": "My 4x 3090 rig (~$5K, owned)",
+      "price": 5000,
+      "tps": 30,
+      "_color": 1,
+      "_size": 18,
+      "_pos": "bottom",
+      "_phone": true
+    },
+    {
+      "label": "Mac Studio M3 Ultra",
+      "show": "Mac Studio M3 Ultra",
+      "price": 8499,
+      "tps": 70,
+      "_color": "muted",
+      "_size": 18,
+      "_pos": "left",
+      "_phone": true
+    },
+    {
+      "label": "DGX Spark",
+      "show": "DGX Spark",
+      "price": 4699,
+      "tps": 39,
+      "_color": "muted",
+      "_size": 18,
+      "_pos": "top",
+      "_phone": true
+    }
+  ],
+  "series": [
+    {
+      "key": "tps",
+      "label": "Tokens/sec"
+    }
+  ],
+  "options": {
+    "xMin": 3500,
+    "xMax": 10000,
+    "xPrefix": "$",
+    "pointLabelKey": "show"
+  },
+  "footnote": "Approximate numbers from when I was shopping. The rig also has 96GB of VRAM, against 256GB and 128GB of unified memory."
+}

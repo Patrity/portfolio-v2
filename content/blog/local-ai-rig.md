@@ -53,6 +53,9 @@ At this point I did what any rational person would do -- I started pricing Mac S
 | Mac Studio M3 Ultra | 256GB unified | 819 GB/s | ~70 | $8,499 |
 | DGX Spark | 128GB unified | 273 GB/s | ~39 | $4,699 |
 
+::data-chart{chart="local-ai-rig/buy-a-mac"}
+::
+
 The Mac looked tempting. But after a long night of spreadsheets and self-reflection, I realized something: my hardware wasn't the problem. The software was. Specifically, I wasn't using the right models or the right approach to multi-GPU inference.
 
 The answer was MoE -- Mixture of Experts. Models where only a fraction of parameters are active per token, which means way less inter-GPU communication. Time to stop shopping and start experimenting.
@@ -123,6 +126,9 @@ Then I started tuning threads.
 | 16 | 18.4 | +66% |
 | 24 | 22.5 | +103% |
 | **32** | **25.2** | **+127%** |
+
+::data-chart{chart="local-ai-rig/thread-scaling"}
+::
 
 Thread count maps directly to CPU memory channels. 32 threads (4 per channel) saturated the EPYC's 8-channel bandwidth. This single change more than doubled performance. The EPYC processor I'd barely thought about turned out to be the MVP of the entire build.
 
