@@ -60,9 +60,14 @@ export async function getPageViews(path: string): Promise<number | null> {
   try {
     const stats = await $fetch<Record<string, any>>(
       `${auth.base}/api/websites/${umamiConfig.WEBSITE_ID}/stats`,
-      { headers: auth.headers, query: { startAt: ALL_TIME_START, endAt: Date.now(), url: path } },
+      // Umami v3 filters by `path`. The v2 name `url` is ignored without an
+      // error on v3 and yields site-wide totals, so never send it.
+      { headers: auth.headers, query: { startAt: ALL_TIME_START, endAt: Date.now(), path } },
     )
-    const views = stats?.pageviews?.value ?? null
+    // v3 returns `pageviews` as a plain number; v2 wrapped it in `{ value }`.
+    const raw = stats?.pageviews
+    const count = typeof raw === 'number' ? raw : raw?.value
+    const views = typeof count === 'number' ? count : null
     if (views !== null) viewCache.set(path, { views, exp: Date.now() + VIEW_TTL })
     return views
   } catch {
